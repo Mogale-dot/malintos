@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>Dashboard | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <script src="assets/js/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <div class="topbar">
+        <a class="brand" href="dashboard.html" aria-label="Malintos' Eatery dashboard">
+          <img src="images/Logo.img.jpeg" alt="" />
+          <span>Malintos' Eatery</span>
+        </a>
+        <p class="signed-in">Signed in as <strong id="logged-in-user">Employee</strong></p>
+      </div>
+
+      <nav class="quick-actions" aria-label="Dashboard sections">
+        <button type="button" data-dashboard-action="Stock">Stock</button>
+        <button type="button" data-dashboard-action="Sold">Sold</button>
+        <button type="button" data-dashboard-action="Deals">Deals</button>
+      </nav>
+      <p class="action-feedback" id="action-feedback" role="status" aria-live="polite" hidden></p>
+
+      <section class="order-panel" aria-labelledby="order-title">
+        <div class="order-heading">
+          <div>
+            <p class="section-label">CURRENT ORDER</p>
+            <h1 id="order-title">Your order <span class="item-count" id="order-count">0 items</span></h1>
+          </div>
+          <p class="order-total">Total <strong id="order-total">R0.00</strong></p>
+        </div>
+
+        <div class="order-list" id="order-list" aria-live="polite">
+          <p class="empty-order">Added products will appear here. Use the quantity controls to adjust items and prices.</p>
+          <!-- Order rows will be rendered here when dashboard.js is implemented. -->
+          <template id="order-item-template">
+            <article class="order-item">
+              <div class="order-item-info">
+                <h2 class="order-item-name"></h2>
+                <p class="order-item-unit-price"></p>
+              </div>
+              <div class="quantity-control" aria-label="Change item quantity">
+                <button type="button" class="quantity-button decrease" aria-label="Decrease quantity">−</button>
+                <span class="quantity">1</span>
+                <button type="button" class="quantity-button increase" aria-label="Increase quantity">+</button>
+              </div>
+              <strong class="order-item-total"></strong>
+            </article>
+          </template>
+        </div>
+      </section>
+    </header>
+
+    <main class="dashboard-content">
+      <section class="menu-section" aria-labelledby="menu-title">
+        <div class="menu-heading">
+          <div>
+            <p class="section-label">OUR MENU</p>
+            <h2 id="menu-title">Half-plates</h2>
+          </div>
+          <p class="menu-note">Choose a meal to add it to the order.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-product-id="half-pap" data-product-name="Half plate · Pap &amp; sides" data-price="34.99">
+            <img src="images/half-plate-pap-sides-(34,99).jpeg" alt="Half plate served with pap and sides" />
+            <div class="product-info">
+              <div><h3>Half plate · Pap &amp; sides</h3><p class="product-price">R34.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Half plate pap and sides">+</button>
+            </div>
+          </article>
+          <article class="product-card" data-product-id="quarter-rice" data-product-name="Quarter · Rice &amp; side" data-price="44.99">
+            <img src="images/quater-rice-side-(44.99).jpeg" alt="Quarter serving with rice and a side" />
+            <div class="product-info">
+              <div><h3>Quarter · Rice &amp; side</h3><p class="product-price">R44.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Quarter rice and side">+</button>
+            </div>
+          </article>
+          <article class="product-card" data-product-id="steak-pap" data-product-name="Steak · Pap &amp; sides" data-price="49.99">
+            <img src="images/steak-pap-sides-(49.99).jpeg" alt="Steak served with pap and sides" />
+            <div class="product-info">
+              <div><h3>Steak · Pap &amp; sides</h3><p class="product-price">R49.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Steak pap and sides">+</button>
+            </div>
+          </article>
+          <article class="product-card" data-product-id="steak-rice" data-product-name="Steak · Rice &amp; side" data-price="59.99">
+            <img src="images/steak-rice-side-(59.99).jpeg" alt="Steak served with rice and a side" />
+            <div class="product-info">
+              <div><h3>Steak · Rice &amp; side</h3><p class="product-price">R59.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Steak rice and side">+</button>
+            </div>
+          </article>
+          <article class="product-card" data-product-id="wors-pap" data-product-name="Wors · Pap &amp; sides" data-price="49.99">
+            <img src="images/wors-pap-sides-(49.99).jpeg" alt="Boerewors served with pap and sides" />
+            <div class="product-info">
+              <div><h3>Wors · Pap &amp; sides</h3><p class="product-price">R49.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Wors pap and sides">+</button>
+            </div>
+          </article>
+          <article class="product-card" data-product-id="wors-rice" data-product-name="Wors · Rice &amp; sides" data-price="59.99">
+            <img src="images/wors-rice-sides-(59.99).jpeg" alt="Boerewors served with rice and sides" />
+            <div class="product-info">
+              <div><h3>Wors · Rice &amp; sides</h3><p class="product-price">R59.99</p></div>
+              <button class="add-button" type="button" aria-label="Add Wors rice and sides">+</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section full-plate-section" aria-labelledby="full-plate-title">
+        <div class="menu-heading">
+          <div>
+            <p class="section-label">OUR MENU</p>
+            <h2 id="full-plate-title">Full plate (FP)</h2>
+          </div>
+          <p class="menu-note">Choose pap or rice to see the matching price.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-product-id="fp-full-chicken" data-product-name="Full chicken">
+            <img src="images/FP-full-chicken-pap-sides(119.99)-rice-sides(139.99).jpeg" alt="Full chicken served with pap or rice and sides" />
+            <div class="product-info">
+              <div class="product-details">
+                <h3>Full chicken</h3>
+                <label class="visually-hidden" for="fp-full-chicken-side">Choose a side for full chicken</label>
+                <select class="variant-select" id="fp-full-chicken-side">
+                  <option value="pap" data-price="119.99" data-label="Pap &amp; sides">Pap &amp; sides</option>
+                  <option value="rice" data-price="139.99" data-label="Rice &amp; sides">Rice &amp; sides</option>
+                </select>
+                <p class="product-price" aria-live="polite">R119.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add full chicken to order">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="fp-half-chicken" data-product-name="Half chicken">
+            <img src="images/FP-Half-chicken-pap-sides-(69,99)-rice-sides(79.99).jpeg" alt="Half chicken served with pap or rice and sides" />
+            <div class="product-info">
+              <div class="product-details">
+                <h3>Half chicken</h3>
+                <label class="visually-hidden" for="fp-half-chicken-side">Choose a side for half chicken</label>
+                <select class="variant-select" id="fp-half-chicken-side">
+                  <option value="pap" data-price="69.99" data-label="Pap &amp; sides">Pap &amp; sides</option>
+                  <option value="rice" data-price="79.99" data-label="Rice &amp; sides">Rice &amp; sides</option>
+                </select>
+                <p class="product-price" aria-live="polite">R69.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add half chicken to order">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="fp-steak" data-product-name="Steak">
+            <img src="images/FP-steak-sides-pap(99.99)-rice-sides(119.99).jpeg" alt="Steak served with pap or rice and sides" />
+            <div class="product-info">
+              <div class="product-details">
+                <h3>Steak</h3>
+                <label class="visually-hidden" for="fp-steak-side">Choose a side for steak</label>
+                <select class="variant-select" id="fp-steak-side">
+                  <option value="pap" data-price="99.99" data-label="Pap &amp; sides">Pap &amp; sides</option>
+                  <option value="rice" data-price="119.99" data-label="Rice &amp; sides">Rice &amp; sides</option>
+                </select>
+                <p class="product-price" aria-live="polite">R99.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add steak to order">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="fp-steak-wors" data-product-name="Steak &amp; wors">
+            <img src="images/FP-steak-wors-pap-sides(149.99)-rice-sides(169.99).jpeg" alt="Steak and wors served with pap or rice and sides" />
+            <div class="product-info">
+              <div class="product-details">
+                <h3>Steak &amp; wors</h3>
+                <label class="visually-hidden" for="fp-steak-wors-side">Choose a side for steak and wors</label>
+                <select class="variant-select" id="fp-steak-wors-side">
+                  <option value="pap" data-price="149.99" data-label="Pap &amp; sides">Pap &amp; sides</option>
+                  <option value="rice" data-price="169.99" data-label="Rice &amp; sides">Rice &amp; sides</option>
+                </select>
+                <p class="product-price" aria-live="polite">R149.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add steak and wors to order">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="fp-wors" data-product-name="Wors">
+            <img src="images/FP-wors-pap-sides-(99.99)-rice-sides(119.99).jpeg" alt="Wors served with pap or rice and sides" />
+            <div class="product-info">
+              <div class="product-details">
+                <h3>Wors</h3>
+                <label class="visually-hidden" for="fp-wors-side">Choose a side for wors</label>
+                <select class="variant-select" id="fp-wors-side">
+                  <option value="pap" data-price="99.99" data-label="Pap &amp; sides">Pap &amp; sides</option>
+                  <option value="rice" data-price="119.99" data-label="Rice &amp; sides">Rice &amp; sides</option>
+                </select>
+                <p class="product-price" aria-live="polite">R99.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add wors to order">+</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="checkout-row">
+        <p>Review the order above before checkout.</p>
+        <button class="checkout-button" id="checkout-button" type="button">Checkout <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </main>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="section-label">ORDER SUMMARY</p>
+          <h2 id="checkout-title">Review checkout</h2>
+        </div>
+        <button class="dialog-close" id="close-checkout" type="button" aria-label="Close checkout">&times;</button>
+      </div>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <div class="dialog-total"><span>Total</span><strong id="checkout-total">R0.00</strong></div>
+      <p class="checkout-note">This preview does not process payment yet.</p>
+    </dialog>
+  </body>
+</html>

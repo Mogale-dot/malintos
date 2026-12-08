@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Login | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/signIn.css" />
+    <script src="assets/js/signIn.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-card">
+      <header class="brand">
+        <img class="restaurant-logo" src="images/Logo.img.jpeg" alt="Malintos' Eatery logo" />
+        <p class="restaurant-name">Malintos' Eatery</p>
+      </header>
+      <p class="selected-employee" id="selected-employee">Employee</p>
+      <h1>Employee login</h1>
+      <p class="intro">Enter your employee PIN to continue.</p>
+      <form id="employee-login-form" action="dashboard.html" method="get">
+        <input id="employee-id" name="profile" type="hidden" />
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Enter your PIN" required />
+        <a class="forgot-pin" href="#forgot-pin">Forgot PIN?</a>
+        <button type="submit">Continue</button>
+      </form>
+      <a class="back-to-profiles" href="index.html">Back to profiles</a>
+    </main>
+  </body>
+</html>

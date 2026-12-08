@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #25342c;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: #fff;
+}
+
+.auth-card {
+  width: min(100%, 430px);
+  padding: 42px 44px 36px;
+  border: 1px solid #e7ece8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(31, 57, 43, 0.09);
+}
+
+.brand {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.restaurant-logo {
+  display: block;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.restaurant-name {
+  margin: 0;
+  color: #42664f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.selected-employee {
+  margin: 0 0 8px;
+  color: #66806d;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #25342c;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  text-align: center;
+}
+
+.intro {
+  margin: 9px 0 28px;
+  color: #78847c;
+  font-size: 14px;
+  text-align: center;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 5px;
+  color: #34463a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dce4de;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #25342c;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input::placeholder {
+  color: #a2aca5;
+}
+
+input:focus {
+  border-color: #668c70;
+  box-shadow: 0 0 0 3px rgba(102, 140, 112, 0.14);
+}
+
+.forgot-pin {
+  justify-self: end;
+  margin-top: 2px;
+  color: #42664f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-pin:hover {
+  color: #34543f;
+  text-decoration: underline;
+}
+
+.forgot-pin:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #668c70;
+  outline-offset: 3px;
+}
+
+.back-to-profiles {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 0;
+  color: #42664f;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.back-to-profiles:hover {
+  color: #34543f;
+  text-decoration: underline;
+}
+
+button {
+  min-height: 49px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #42664f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #34543f;
+}
+
+button:focus-visible {
+  outline: 3px solid #a8c3ae;
+  outline-offset: 3px;
+}
+
+/* Tablet layout: generous type, spacing, and touch targets. */
+@media (min-width: 600px) {
+  body {
+    padding: 56px 40px;
+  }
+
+  .auth-card {
+    width: min(100%, 660px);
+    padding: 64px 76px 58px;
+    border-radius: 24px;
+  }
+
+  .restaurant-logo {
+    width: 148px;
+    height: 148px;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    margin-bottom: 42px;
+  }
+
+  .restaurant-name {
+    font-size: 23px;
+  }
+
+  .selected-employee {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .intro {
+    margin: 12px 0 38px;
+    font-size: 19px;
+  }
+
+  label {
+    font-size: 18px;
+  }
+
+  input,
+  button {
+    min-height: 68px;
+    border-radius: 10px;
+    font-size: 19px;
+  }
+
+  input {
+    padding: 0 20px;
+  }
+
+  .forgot-pin,
+  .back-to-profiles {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 17px;
+  }
+
+  .back-to-profiles {
+    margin-top: 26px;
+  }
+}
+
+@media (min-width: 600px) and (max-height: 760px) {
+  body {
+    place-items: start center;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 34px 24px 30px;
+  }
+}

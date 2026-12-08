@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #26372d;
+  background: #f4f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 36px 24px 24px;
+  display: flex;
+  justify-content: center;
+  background: #f4f7f3;
+}
+
+.page-shell {
+  width: min(100%, 1060px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand {
+  margin-bottom: clamp(42px, 8vh, 76px);
+  text-align: center;
+}
+
+.restaurant-logo {
+  display: block;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.restaurant-name {
+  margin: 0;
+  color: #42664f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profile-section {
+  width: 100%;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #66806d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  color: #26372d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 12px 0 34px;
+  color: #758078;
+  font-size: 16px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.profile-card {
+  min-height: 230px;
+  padding: 26px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e9e3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 57, 43, 0.045);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  border-color: #9cb3a1;
+  box-shadow: 0 14px 30px rgba(31, 57, 43, 0.1);
+}
+
+.profile-card:focus-visible {
+  outline: 3px solid #668c70;
+  outline-offset: 4px;
+}
+
+.avatar {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(38, 55, 45, 0.1);
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.avatar-sage { background: #76917d; }
+.avatar-terracotta { background: #bb795f; }
+.avatar-gold { background: #b69856; }
+.avatar-blue { background: #718c91; }
+
+.profile-name {
+  color: #2d3c32;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.profile-action {
+  margin-top: 8px;
+  color: #718078;
+  font-size: 13px;
+}
+
+.profile-action span {
+  padding-left: 3px;
+  color: #42664f;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 56px;
+  color: #929b94;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Tablet-first spacing with cards sized for touch. */
+@media (min-width: 600px) and (max-width: 1024px) {
+  body {
+    padding: 42px 40px 28px;
+  }
+
+  .page-shell {
+    width: min(100%, 820px);
+  }
+
+  .brand {
+    margin-bottom: 56px;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .profile-card {
+    min-height: 245px;
+    padding: 28px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 599px) {
+  body {
+    padding: 26px 18px 20px;
+  }
+
+  .brand {
+    margin-bottom: 38px;
+  }
+
+  .restaurant-logo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .subtitle {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .profile-card {
+    min-height: 180px;
+    padding: 18px 10px;
+    border-radius: 14px;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .profile-name {
+    font-size: 15px;
+  }
+
+  .profile-action {
+    font-size: 12px;
+  }
+
+  footer {
+    padding-top: 36px;
+  }
+}

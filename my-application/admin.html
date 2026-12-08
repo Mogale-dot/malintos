@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Admin Access | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/admin.css" />
+    <script src="assets/js/admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-card">
+      <header class="brand">
+        <img src="images/Logo.img.jpeg" alt="Malintos' Eatery logo" />
+        <p>Malintos' Eatery</p>
+      </header>
+
+      <section id="login-panel" class="panel" aria-labelledby="page-title">
+        <p class="eyebrow">PRIVATE ACCESS</p>
+        <h1 id="page-title">Administrator sign in</h1>
+        <p class="intro">Sign in with your administrator account. We’ll email you a verification code.</p>
+        <form id="login-form">
+          <label for="admin-email">Email</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="admin@example.com" required />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <button type="submit">Continue</button>
+        </form>
+        <button class="text-button" type="button" data-show-panel="forgot-panel">Forgot password?</button>
+      </section>
+
+      <section id="verification-panel" class="panel" aria-labelledby="verification-title" hidden>
+        <p class="eyebrow">EMAIL VERIFICATION</p>
+        <h1 id="verification-title">Check your email</h1>
+        <p class="intro" id="verification-message">Enter the verification code we sent to your administrator email.</p>
+        <form id="verification-form">
+          <label for="verification-code">Verification code</label>
+          <input id="verification-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required />
+          <button type="submit">Verify and continue</button>
+        </form>
+        <button class="text-button" id="resend-code" type="button">Resend code</button>
+      </section>
+
+      <section id="forgot-panel" class="panel" aria-labelledby="forgot-title" hidden>
+        <p class="eyebrow">ACCOUNT RECOVERY</p>
+        <h1 id="forgot-title">Reset your password</h1>
+        <p class="intro">Enter your administrator email and we’ll send a secure password reset link if an account matches.</p>
+        <form id="forgot-form">
+          <label for="recovery-email">Email</label>
+          <input id="recovery-email" name="email" type="email" autocomplete="email" placeholder="admin@example.com" required />
+          <button type="submit">Send reset link</button>
+        </form>
+        <button class="text-button" type="button" data-show-panel="login-panel">Back to sign in</button>
+      </section>
+
+      <section id="reset-panel" class="panel" aria-labelledby="reset-title" hidden>
+        <p class="eyebrow">ACCOUNT RECOVERY</p>
+        <h1 id="reset-title">Choose a new password</h1>
+        <p class="intro">Use a strong password you haven’t used before.</p>
+        <form id="reset-form">
+          <label for="new-password">New password</label>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          <label for="confirm-password">Confirm new password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+          <button type="submit">Update password</button>
+        </form>
+      </section>
+
+      <p class="status-message" id="status-message" role="status" aria-live="polite" hidden></p>
+    </main>
+  </body>
+</html>
