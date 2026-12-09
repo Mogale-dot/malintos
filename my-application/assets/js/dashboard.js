@@ -65,6 +65,11 @@ document.querySelectorAll('.product-card').forEach((card) => {
     const updateVariantPrice = () => {
       const option = variantSelect.selectedOptions[0];
       priceLabel.textContent = money(Math.round(Number(option.dataset.price) * 100));
+      const productImage = card.querySelector('img');
+      if (option.dataset.image) {
+        productImage.src = option.dataset.image;
+        productImage.alt = `${card.dataset.productName} with ${option.dataset.label}`;
+      }
     };
     variantSelect.addEventListener('change', updateVariantPrice);
     updateVariantPrice();
@@ -76,13 +81,16 @@ document.querySelectorAll('.product-card').forEach((card) => {
     const id = variant ? `${card.dataset.productId}-${variant}` : card.dataset.productId;
     const price = selectedOption?.dataset.price || card.dataset.price;
     const variantLabel = selectedOption?.dataset.label;
+    const productName = card.dataset.productCategory
+      ? `${card.dataset.productCategory} · ${card.dataset.productName}`
+      : card.dataset.productName;
     const item = order.get(id);
     if (item) {
       item.quantity += 1;
     } else {
       order.set(id, {
         id,
-        name: variantLabel ? `${card.dataset.productName} · ${variantLabel}` : card.dataset.productName,
+        name: variantLabel ? `${productName} · ${variantLabel}` : productName,
         priceCents: Math.round(Number(price) * 100),
         quantity: 1,
       });

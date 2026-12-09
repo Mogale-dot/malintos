@@ -231,6 +231,21 @@ button { font: inherit; }
   padding: 34px clamp(18px, 4vw, 56px) 42px;
 }
 
+.menu-section + .menu-section {
+  margin-top: 38px;
+}
+
+.product-subsection + .product-subsection {
+  margin-top: 30px;
+}
+
+.subsection-title {
+  margin: 0 0 14px;
+  color: #000;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 23px;
+}
+
 .menu-heading {
   display: flex;
   align-items: end;
@@ -266,6 +281,10 @@ button { font: inherit; }
   box-shadow: 0 6px 20px rgba(31, 57, 43, 0.045);
 }
 
+.addons-section .product-card {
+  border-color: #efd9c7;
+}
+
 .product-card > img {
   display: block;
   width: 100%;
@@ -284,6 +303,7 @@ button { font: inherit; }
 }
 
 .product-details {
+  flex: 1;
   min-width: 0;
 }
 
@@ -502,6 +522,8 @@ a:focus-visible {
   .menu-heading { display: block; margin-bottom: 14px; }
   .menu-heading h2 { font-size: 28px; }
   .menu-note { margin-top: 6px; }
+  .menu-section + .menu-section { margin-top: 28px; }
+  .product-subsection + .product-subsection { margin-top: 24px; }
   .product-grid { gap: 10px; }
   .product-card { border-radius: 12px; }
   .product-card > img { aspect-ratio: 1 / 1; }

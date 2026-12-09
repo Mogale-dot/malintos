@@ -83,7 +83,7 @@
           <article class="product-card" data-product-id="steak-pap" data-product-name="Steak · Pap &amp; sides" data-price="49.99">
             <img src="images/steak-pap-sides-(49.99).jpeg" alt="Steak served with pap and sides" />
             <div class="product-info">
-              <div><h3>Steak · Pap &amp; sides</h3><p class="product-price">R49.99</p></div>
+              <div><h3>Steak >· Pap &amp; sides</h3><p class="product-price">R49.99</p></div>
               <button class="add-button" type="button" aria-label="Add Steak pap and sides">+</button>
             </div>
           </article>
@@ -198,6 +198,233 @@
                 <p class="product-price" aria-live="polite">R99.99</p>
               </div>
               <button class="add-button" type="button" aria-label="Add wors to order">+</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section platter-section" aria-labelledby="platter-title">
+        <div class="menu-heading">
+          <div>
+            <p class="section-label">OUR MENU</p>
+            <h2 id="platter-title">Platter</h2>
+          </div>
+          <p class="menu-note">Share a platter of chicken, steak, and wors.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-product-id="platter-full" data-product-name="Full platter · Chicken, steak &amp; wors" data-price="339.99">
+            <img src="images/Full-plater-chicken-steak-wors-pap-rice-sides(339.99).jpeg" alt="Full platter of chicken, steak, and wors with pap, rice, and sides" />
+            <div class="product-info">
+              <div>
+                <h3>Full platter · Chicken, steak &amp; wors</h3>
+                <p class="product-price">R339.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add full platter to order">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="platter-half" data-product-name="Half platter · Chicken, steak &amp; wors" data-price="179.99">
+            <img src="images/Half-platter-half-chicken-steak-wors(179.99).jpeg" alt="Half platter of chicken, steak, and wors" />
+            <div class="product-info">
+              <div>
+                <h3>Half platter · Chicken, steak &amp; wors</h3>
+                <p class="product-price">R179.99</p>
+              </div>
+              <button class="add-button" type="button" aria-label="Add half platter to order">+</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section extras-combos-section" aria-labelledby="extras-combos-title">
+        <div class="menu-heading">
+          <div>
+            <p class="section-label">OUR MENU</p>
+            <h2 id="extras-combos-title">Extra plates and Combos</h2>
+          </div>
+          <p class="menu-note">Choose pap or rice where available.</p>
+        </div>
+
+        <section class="product-subsection" aria-labelledby="extra-plates-title">
+          <h3 class="subsection-title" id="extra-plates-title">Extra plates</h3>
+          <div class="product-grid">
+            <article class="product-card" data-product-id="extra-stew-beef" data-product-name="Stew beef">
+              <img src="images/combo-pap-stew-beef(R59.99).jpeg" alt="Stew beef served with pap" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Stew beef</h3>
+                  <label class="visually-hidden" for="extra-stew-beef-option">Choose stew beef serving</label>
+                  <select class="variant-select" id="extra-stew-beef-option">
+                    <option value="extra-pap" data-price="59.99" data-label="Extra plate · Pap &amp; sides" data-image="images/combo-pap-stew-beef(R59.99).jpeg">Extra plate · Pap &amp; sides</option>
+                    <option value="extra-rice" data-price="69.99" data-label="Extra plate · Rice &amp; sides" data-image="images/combo-rice-stew-beef969.99)-fullplate-2rice-sides(119.990.jpeg">Extra plate · Rice &amp; sides</option>
+                    <option value="full-rice" data-price="119.99" data-label="Full plate · 2 rice sides" data-image="images/combo-rice-stew-beef969.99)-fullplate-2rice-sides(119.990.jpeg">Full plate · 2 rice sides</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R59.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add stew beef to order">+</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-id="extra-skopo" data-product-name="Skopo">
+              <img src="images/combo-skopo-(59.99)-fullpate(119.99).jpeg" alt="Skopo extra plate" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Skopo</h3>
+                  <label class="visually-hidden" for="extra-skopo-option">Choose skopo serving</label>
+                  <select class="variant-select" id="extra-skopo-option">
+                    <option value="extra" data-price="59.99" data-label="Extra plate">Extra plate</option>
+                    <option value="full" data-price="119.99" data-label="Full plate">Full plate</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R59.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add skopo to order">+</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-id="extra-chicken-stew" data-product-name="Chicken stew">
+              <img src="images/combo-chicken-stew-pap(39.99)-rice-sides(49.99).jpeg" alt="Chicken stew served with pap or rice and sides" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Chicken stew</h3>
+                  <label class="visually-hidden" for="extra-chicken-stew-side">Choose a side for chicken stew</label>
+                  <select class="variant-select" id="extra-chicken-stew-side">
+                    <option value="pap" data-price="39.99" data-label="Extra plate · Pap &amp; sides">Pap &amp; sides</option>
+                    <option value="rice" data-price="49.99" data-label="Extra plate · Rice &amp; sides">Rice &amp; sides</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R39.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add chicken stew to order">+</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="product-subsection" aria-labelledby="combos-title">
+          <h3 class="subsection-title" id="combos-title">Combos</h3>
+          <div class="product-grid">
+            <article class="product-card" data-product-id="combo-piece-chicken-steak-wors" data-product-name="Piece chicken, steak &amp; wors">
+              <img src="images/combo-piece-chicken-steak-wors-pap(69.99)-with-rice(79.99).jpeg" alt="Piece chicken, steak, and wors with pap or rice" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Piece chicken, steak &amp; wors</h3>
+                  <label class="visually-hidden" for="combo-piece-side">Choose a side for chicken, steak, and wors</label>
+                  <select class="variant-select" id="combo-piece-side">
+                    <option value="pap" data-price="69.99" data-label="Pap">Pap</option>
+                    <option value="rice" data-price="79.99" data-label="Rice">Rice</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R69.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add chicken, steak, and wors combo">+</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-id="combo-quarter-chicken-steak" data-product-name="Quarter chicken &amp; steak">
+              <img src="images/combo-quater-chicken-steak-pap(59.99)-with-rice(69.99).jpeg" alt="Quarter chicken and steak with pap or rice" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Quarter chicken &amp; steak</h3>
+                  <label class="visually-hidden" for="combo-quarter-steak-side">Choose a side for quarter chicken and steak</label>
+                  <select class="variant-select" id="combo-quarter-steak-side">
+                    <option value="pap" data-price="59.99" data-label="Pap">Pap</option>
+                    <option value="rice" data-price="69.99" data-label="Rice">Rice</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R59.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add quarter chicken and steak combo">+</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-id="combo-quarter-chicken-wors" data-product-name="Quarter chicken &amp; wors">
+              <img src="images/combo-quater-chicken-wors-pap(54.99)-with-rice(64.99).jpeg" alt="Quarter chicken and wors with pap or rice" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Quarter chicken &amp; wors</h3>
+                  <label class="visually-hidden" for="combo-quarter-wors-side">Choose a side for quarter chicken and wors</label>
+                  <select class="variant-select" id="combo-quarter-wors-side">
+                    <option value="pap" data-price="54.99" data-label="Pap">Pap</option>
+                    <option value="rice" data-price="64.99" data-label="Rice">Rice</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R54.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add quarter chicken and wors combo">+</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-id="combo-steak-wors" data-product-name="Steak &amp; wors">
+              <img src="images/combo-steak-wors-pap-(54.99)-with-rice(64.99).jpeg" alt="Steak and wors with pap or rice" />
+              <div class="product-info">
+                <div class="product-details">
+                  <h3>Steak &amp; wors</h3>
+                  <label class="visually-hidden" for="combo-steak-wors-side">Choose a side for steak and wors</label>
+                  <select class="variant-select" id="combo-steak-wors-side">
+                    <option value="pap" data-price="54.99" data-label="Pap">Pap</option>
+                    <option value="rice" data-price="64.99" data-label="Rice">Rice</option>
+                  </select>
+                  <p class="product-price" aria-live="polite">R54.99</p>
+                </div>
+                <button class="add-button" type="button" aria-label="Add steak and wors combo">+</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="menu-section addons-section" aria-labelledby="addons-title">
+        <div class="menu-heading">
+          <div>
+            <p class="section-label">OUR MENU</p>
+            <h2 id="addons-title">Add-Ons</h2>
+          </div>
+          <p class="menu-note">Add an extra item to your order.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-product-id="addon-combo-steak" data-product-category="Add-On" data-product-name="Combo steak" data-price="29.99">
+            <img src="images/add-combo-steak(29.99).jpeg" alt="Combo steak add-on" />
+            <div class="product-info">
+              <div><h3>Combo steak</h3><p class="product-price">R29.99</p></div>
+              <button class="add-button" type="button" aria-label="Add combo steak">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="addon-half-chicken" data-product-category="Add-On" data-product-name="Half chicken" data-price="54.99">
+            <img src="images/add-half-chicken-54.99.jpeg" alt="Half chicken add-on" />
+            <div class="product-info">
+              <div><h3>Half chicken</h3><p class="product-price">R54.99</p></div>
+              <button class="add-button" type="button" aria-label="Add half chicken">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="addon-large-steak" data-product-category="Add-On" data-product-name="Large steak" data-price="39.99">
+            <img src="images/add-large-steak(39.99).jpeg" alt="Large steak add-on" />
+            <div class="product-info">
+              <div><h3>Large steak</h3><p class="product-price">R39.99</p></div>
+              <button class="add-button" type="button" aria-label="Add large steak">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="addon-quarter-chicken" data-product-category="Add-On" data-product-name="Quarter chicken" data-price="14.99">
+            <img src="images/add-quater-chciken(14.99).jpeg" alt="Quarter chicken add-on" />
+            <div class="product-info">
+              <div><h3>Quarter chicken</h3><p class="product-price">R14.99</p></div>
+              <button class="add-button" type="button" aria-label="Add quarter chicken">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="addon-quarter-steak" data-product-category="Add-On" data-product-name="Quarter steak" data-price="29.99">
+            <img src="images/add-quater-steak(29.99).jpeg" alt="Quarter steak add-on" />
+            <div class="product-info">
+              <div><h3>Quarter steak</h3><p class="product-price">R29.99</p></div>
+              <button class="add-button" type="button" aria-label="Add quarter steak">+</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="addon-wors" data-product-category="Add-On" data-product-name="Wors" data-price="29.99">
+            <img src="images/add-wors(29.99).jpeg" alt="Wors add-on" />
+            <div class="product-info">
+              <div><h3>Wors</h3><p class="product-price">R29.99</p></div>
+              <button class="add-button" type="button" aria-label="Add wors">+</button>
             </div>
           </article>
         </div>
