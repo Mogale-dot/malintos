@@ -403,6 +403,11 @@ button { font: inherit; }
 
 .checkout-button span { margin-left: 8px; }
 
+.complete-sale-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
 .checkout-dialog {
   width: min(calc(100% - 32px), 500px);
   max-height: min(80vh, 680px);

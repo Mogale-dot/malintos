@@ -8,6 +8,8 @@ const actionFeedback = document.getElementById('action-feedback');
 const checkoutDialog = document.getElementById('checkout-dialog');
 const checkoutSummary = document.getElementById('checkout-summary');
 const checkoutTotal = document.getElementById('checkout-total');
+const SALES_STORAGE_KEY = 'malintos.sales.v1';
+const COSTS_STORAGE_KEY = 'malintos.productCosts.v1';
 const dashboardQuery = new URLSearchParams(window.location.search);
 const profileNames = {
   'employee-1': 'Employee 1',
@@ -25,6 +27,22 @@ const money = (cents) => `R${(cents / 100).toFixed(2)}`;
 
 function calculateTotal() {
   return [...order.values()].reduce((total, item) => total + item.priceCents * item.quantity, 0);
+}
+
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function readStoredObject(key, fallback) {
+  try {
+    const stored = localStorage.getItem(key);
+    return stored ? JSON.parse(stored) : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function renderOrder() {
@@ -110,9 +128,12 @@ orderList.addEventListener('click', (event) => {
 document.querySelectorAll('[data-dashboard-action]').forEach((button) => {
   button.addEventListener('click', () => {
     const section = button.dataset.dashboardAction;
+    if (section === 'Sold') {
+      window.location.assign(`sold.html${window.location.search}`);
+      return;
+    }
     const notices = {
       Stock: 'Stock tracking is not connected yet.',
-      Sold: 'Sales history is not connected yet.',
       Deals: 'No deals are configured yet.',
     };
     actionFeedback.textContent = notices[section];
@@ -145,6 +166,46 @@ document.getElementById('checkout-button').addEventListener('click', () => {
 });
 
 document.getElementById('close-checkout').addEventListener('click', () => checkoutDialog.close());
+
+document.getElementById('complete-sale').addEventListener('click', () => {
+  if (order.size === 0) return;
+
+  const storedSales = readStoredObject(SALES_STORAGE_KEY, []);
+  const sales = Array.isArray(storedSales) ? storedSales : [];
+  const storedCosts = readStoredObject(COSTS_STORAGE_KEY, {});
+  const productCosts = storedCosts && typeof storedCosts === 'object' && !Array.isArray(storedCosts)
+    ? storedCosts
+    : {};
+  const sale = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    createdAt: new Date().toISOString(),
+    businessDate: localDateKey(),
+    employee: signedInName,
+    totalCents: calculateTotal(),
+    items: [...order.values()].map((item) => ({
+      productId: item.id,
+      description: item.name,
+      quantity: item.quantity,
+      unitPriceCents: item.priceCents,
+      unitCostCents: Number.isInteger(productCosts[item.id]) ? productCosts[item.id] : null,
+    })),
+  };
+
+  try {
+    localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify([...sales, sale]));
+  } catch {
+    actionFeedback.textContent = 'Could not save this sale in browser storage.';
+    actionFeedback.hidden = false;
+    checkoutDialog.close();
+    return;
+  }
+
+  order.clear();
+  renderOrder();
+  checkoutDialog.close();
+  actionFeedback.textContent = 'Sale recorded. Open Sold to view today’s report.';
+  actionFeedback.hidden = false;
+});
 
 checkoutDialog.addEventListener('click', (event) => {
   if (event.target === checkoutDialog) checkoutDialog.close();

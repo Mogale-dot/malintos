@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>Sold Report | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/sold.css" />
+    <script src="assets/js/sold.js" defer></script>
+  </head>
+  <body>
+    <main class="report-shell">
+      <header class="report-header">
+        <a class="back-link" id="back-to-dashboard" href="dashboard.html">&larr; Back to dashboard</a>
+        <a class="brand" href="dashboard.html" aria-label="Malintos' Eatery dashboard">
+          <img src="images/Logo.img.jpeg" alt="" />
+          <span>Malintos' Eatery</span>
+        </a>
+        <div class="report-user">Sales report for <strong id="report-date">Today</strong></div>
+      </header>
+
+      <section class="report-intro" aria-labelledby="report-title">
+        <p class="eyebrow">DAILY REPORT</p>
+        <h1 id="report-title">Sold</h1>
+        <p>Today's completed sales and gross profit compared with yesterday.</p>
+      </section>
+
+      <section class="summary-grid" aria-label="Daily sales summary">
+        <article class="summary-card">
+          <p>Today's sales</p>
+          <strong id="today-revenue">R0.00</strong>
+          <span id="today-sale-count">0 completed sales</span>
+        </article>
+        <article class="summary-card highlight">
+          <p>Today's gross profit</p>
+          <strong id="today-profit">R0.00</strong>
+          <span>Sales less recorded item costs</span>
+        </article>
+        <article class="summary-card">
+          <p>Yesterday's gross profit</p>
+          <strong id="yesterday-profit">R0.00</strong>
+          <span id="yesterday-date">Previous day</span>
+        </article>
+        <article class="summary-card comparison-card">
+          <p>Profit change</p>
+          <strong id="profit-change">—</strong>
+          <span>Today compared with yesterday</span>
+        </article>
+      </section>
+
+      <section class="report-section" aria-labelledby="sold-items-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ITEMIZED SALES</p>
+            <h2 id="sold-items-title">Today's sold items</h2>
+          </div>
+          <p id="items-summary">0 items sold</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Food</th>
+                <th scope="col">Staff</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Sales</th>
+                <th scope="col">Gross profit</th>
+              </tr>
+            </thead>
+            <tbody id="sold-items-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="report-section cost-section" aria-labelledby="costs-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PROFIT SETUP</p>
+            <h2 id="costs-title">Item costs</h2>
+          </div>
+        </div>
+        <p class="cost-explanation">Enter the cost to prepare one unit of each item. Gross profit is calculated as sales less item costs; other expenses are not included. Saved costs are used for future sales and sales without a saved cost.</p>
+        <form id="cost-form">
+          <div class="cost-list" id="cost-list"></div>
+          <button class="save-costs-button" type="submit">Save item costs</button>
+        </form>
+      </section>
+
+      <p class="report-status" id="report-status" role="status" aria-live="polite" hidden></p>
+      <p class="storage-note">Sales are stored in this browser. A server database is needed to share reports between devices.</p>
+    </main>
+  </body>
+</html>

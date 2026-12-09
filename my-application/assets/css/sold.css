@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #111;
+  background: #f4f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 22px clamp(16px, 4vw, 52px) 42px;
+  background: #f4f7f3;
+}
+
+.report-shell {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+}
+
+.report-header {
+  position: relative;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #e2e9e3;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #000;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.back-link,
+.report-user {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+}
+
+.back-link {
+  left: 0;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.report-user {
+  right: 0;
+  color: #000;
+  text-align: right;
+}
+
+.report-user strong { display: block; margin-top: 3px; }
+
+.report-intro {
+  margin: 32px 0 22px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #606060;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #000;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 { font-size: clamp(30px, 4vw, 40px); }
+
+.report-intro > p:last-child {
+  margin: 9px 0 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.summary-card {
+  min-height: 130px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #e2e9e3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(31, 57, 43, 0.04);
+}
+
+.summary-card p { margin: 0; color: #333; font-size: 13px; }
+.summary-card strong { margin-top: 8px; color: #000; font-size: 25px; }
+.summary-card span { margin-top: 5px; color: #555; font-size: 11px; line-height: 1.4; }
+.summary-card.highlight { border-color: #edc49e; background: #fffaf5; }
+.comparison-card strong { color: #a84000; }
+
+.report-section {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #e2e9e3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(31, 57, 43, 0.04);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 { font-size: 24px; }
+.section-heading > p { margin: 0; color: #444; font-size: 13px; }
+
+.table-scroll { width: 100%; overflow-x: auto; }
+
+table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e8eee9;
+  font-size: 13px;
+}
+
+th { color: #444; font-size: 11px; letter-spacing: .3px; }
+td { color: #111; }
+td.money { font-weight: 600; }
+td.profit { color: #17643b; font-weight: 700; }
+td.missing-cost { color: #8f3b08; font-size: 12px; }
+.comparison-card strong.negative { color: #a53020; }
+
+.empty-row td {
+  padding: 24px 10px;
+  color: #555;
+  text-align: center;
+}
+
+.cost-explanation {
+  max-width: 850px;
+  margin: -5px 0 18px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cost-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.cost-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 170px);
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #e8eee9;
+  border-radius: 9px;
+}
+
+.cost-row label { color: #111; font-size: 13px; font-weight: 600; }
+.cost-empty { margin: 0; color: #555; font-size: 13px; }
+
+.cost-row input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #dce4de;
+  border-radius: 7px;
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+}
+
+.cost-row input:focus { outline: 3px solid rgba(102, 140, 112, .2); border-color: #668c70; }
+
+.save-costs-button {
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.save-costs-button:hover { background: #333; }
+.report-status { margin: 16px 0 0; color: #17643b; font-size: 14px; }
+.storage-note { margin: 18px 0 0; color: #555; font-size: 12px; text-align: center; }
+
+@media (max-width: 900px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  body { padding: 12px 12px 28px; }
+  .report-header {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "back user" "brand brand";
+    gap: 8px;
+    justify-content: initial;
+    padding: 8px 0 12px;
+  }
+  .back-link,
+  .report-user {
+    position: static;
+    top: auto;
+    max-width: none;
+    transform: none;
+    font-size: 11px;
+  }
+  .back-link {
+    grid-area: back;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .report-user { grid-area: user; justify-self: end; }
+  .brand { grid-area: brand; justify-self: center; gap: 6px; font-size: 15px; white-space: nowrap; }
+  .brand img { width: 38px; height: 38px; }
+  .report-intro { margin: 24px 0 18px; }
+  .summary-grid { gap: 9px; }
+  .summary-card { min-height: 112px; padding: 12px; }
+  .summary-card p { font-size: 11px; }
+  .summary-card strong { font-size: 20px; }
+  .summary-card span { font-size: 10px; }
+  .report-section { margin-top: 16px; padding: 15px 12px; }
+  .section-heading h2 { font-size: 20px; }
+  .section-heading > p { font-size: 11px; text-align: right; }
+  .cost-list { grid-template-columns: 1fr; }
+  .cost-row { grid-template-columns: minmax(0, 1fr) 115px; gap: 8px; padding: 8px; }
+  .cost-row label { font-size: 12px; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  th, td { padding: 10px 8px; }
+}
