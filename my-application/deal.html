@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>Deals | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/deal.css" />
+    <script src="assets/js/deal.js" defer></script>
+  </head>
+  <body>
+    <main class="deals-shell">
+      <header class="deals-header">
+        <a class="back-link" id="back-to-dashboard" href="dashboard.html">&larr; Dashboard</a>
+        <a class="brand" href="dashboard.html" aria-label="Malintos' Eatery dashboard">
+          <img src="images/Logo.img.jpeg" alt="" />
+          <span>Malintos' Eatery</span>
+        </a>
+        <p class="signed-in">Signed in as <strong id="deals-user">Employee</strong></p>
+      </header>
+
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow">WEEKLY SPECIALS</p>
+        <h1 id="page-title">Deals</h1>
+        <p>Choose a daily deal, adjust the quantity, and review what is in your order.</p>
+        <p class="demo-note">Demo offer prices are examples and can be changed later.</p>
+      </section>
+
+      <div class="deals-layout">
+        <section class="deals-grid" aria-label="Deals by day">
+          <article class="deal-card" data-deal-id="monday" data-deal-name="Monday Deal" data-product-name="Half plate · Pap &amp; sides" data-regular-price="34.99" data-deal-price="29.99">
+            <img src="images/half-plate-pap-sides-(34,99).jpeg" alt="Half plate with pap and sides" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">MONDAY</p>
+              <h2>Half-plate special</h2>
+              <p class="deal-description">Half plate with pap and sides</p>
+              <div class="deal-pricing"><span class="regular-price">R34.99</span><strong class="deal-price">R29.99</strong></div>
+              <div class="deal-quantity" aria-label="Monday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Monday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Monday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="tuesday" data-deal-name="Tuesday Deal" data-product-name="Full chicken · Pap &amp; sides" data-regular-price="119.99" data-deal-price="109.99">
+            <img src="images/FP-full-chicken-pap-sides(119.99)-rice-sides(139.99).jpeg" alt="Full chicken with pap and sides" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">TUESDAY</p>
+              <h2>Full chicken special</h2>
+              <p class="deal-description">Full chicken with pap and sides</p>
+              <div class="deal-pricing"><span class="regular-price">R119.99</span><strong class="deal-price">R109.99</strong></div>
+              <div class="deal-quantity" aria-label="Tuesday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Tuesday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Tuesday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="wednesday" data-deal-name="Wednesday Deal" data-product-name="Chicken stew · Pap &amp; sides" data-regular-price="39.99" data-deal-price="34.99">
+            <img src="images/combo-chicken-stew-pap(39.99)-rice-sides(49.99).jpeg" alt="Chicken stew with pap and sides" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">WEDNESDAY</p>
+              <h2>Chicken stew special</h2>
+              <p class="deal-description">Chicken stew with pap and sides</p>
+              <div class="deal-pricing"><span class="regular-price">R39.99</span><strong class="deal-price">R34.99</strong></div>
+              <div class="deal-quantity" aria-label="Wednesday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Wednesday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Wednesday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="thursday" data-deal-name="Thursday Deal" data-product-name="Quarter chicken &amp; wors · Pap" data-regular-price="54.99" data-deal-price="49.99">
+            <img src="images/combo-quater-chicken-wors-pap(54.99)-with-rice(64.99).jpeg" alt="Quarter chicken and wors combo with pap" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">THURSDAY</p>
+              <h2>Chicken &amp; wors combo</h2>
+              <p class="deal-description">Quarter chicken and wors with pap</p>
+              <div class="deal-pricing"><span class="regular-price">R54.99</span><strong class="deal-price">R49.99</strong></div>
+              <div class="deal-quantity" aria-label="Thursday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Thursday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Thursday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="friday" data-deal-name="Friday Deal" data-product-name="Add-on · Combo steak" data-regular-price="29.99" data-deal-price="24.99">
+            <img src="images/add-combo-steak(29.99).jpeg" alt="Combo steak add-on" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">FRIDAY</p>
+              <h2>Steak add-on special</h2>
+              <p class="deal-description">Combo steak add-on</p>
+              <div class="deal-pricing"><span class="regular-price">R29.99</span><strong class="deal-price">R24.99</strong></div>
+              <div class="deal-quantity" aria-label="Friday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Friday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Friday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="saturday" data-deal-name="Saturday Deal" data-product-name="Steak · Rice &amp; sides" data-regular-price="119.99" data-deal-price="109.99">
+            <img src="images/FP-steak-sides-pap(99.99)-rice-sides(119.99).jpeg" alt="Steak with rice and sides" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">SATURDAY</p>
+              <h2>Steak &amp; rice special</h2>
+              <p class="deal-description">Steak with rice and sides</p>
+              <div class="deal-pricing"><span class="regular-price">R119.99</span><strong class="deal-price">R109.99</strong></div>
+              <div class="deal-quantity" aria-label="Saturday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Saturday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Saturday deal">+</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="deal-card" data-deal-id="sunday" data-deal-name="Sunday Deal" data-product-name="Wors · Rice &amp; sides" data-regular-price="59.99" data-deal-price="54.99">
+            <img src="images/wors-rice-sides-(59.99).jpeg" alt="Wors with rice and sides" loading="lazy" />
+            <div class="deal-content">
+              <p class="day-label">SUNDAY</p>
+              <h2>Wors &amp; rice special</h2>
+              <p class="deal-description">Wors with rice and sides</p>
+              <div class="deal-pricing"><span class="regular-price">R59.99</span><strong class="deal-price">R54.99</strong></div>
+              <div class="deal-quantity" aria-label="Sunday deal quantity">
+                <button type="button" data-quantity-change="-1" aria-label="Remove one Sunday deal">&minus;</button>
+                <output class="deal-quantity-value" aria-live="polite">0</output>
+                <button type="button" data-quantity-change="1" aria-label="Add one Sunday deal">+</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="order-panel" aria-labelledby="order-title">
+          <p class="eyebrow">YOUR ORDER</p>
+          <h2 id="order-title">Selected deals</h2>
+          <div id="selected-deals" class="selected-deals">
+            <p class="empty-order">Choose a deal to add it to your order.</p>
+          </div>
+          <div class="order-total"><span>Checkout total</span><strong id="checkout-total">R0.00</strong></div>
+          <button class="checkout-button" id="checkout-button" type="button">Review checkout</button>
+          <p class="order-status" id="order-status" role="status" aria-live="polite" hidden></p>
+        </aside>
+      </div>
+    </main>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">ORDER SUMMARY</p>
+          <h2 id="checkout-title">Review your deals</h2>
+        </div>
+        <button class="dialog-close" id="close-checkout" type="button" aria-label="Close checkout">&times;</button>
+      </div>
+      <div id="checkout-items" class="checkout-items"></div>
+      <div class="dialog-total"><span>Total due</span><strong id="dialog-total">R0.00</strong></div>
+      <p class="demo-note">This demo records the chosen deals in the local Sold report; it does not process payment.</p>
+      <button class="checkout-button" id="complete-deal-order" type="button">Complete order</button>
+    </dialog>
+  </body>
+</html>

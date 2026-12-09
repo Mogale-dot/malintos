@@ -56,6 +56,16 @@
     </header>
 
     <main class="dashboard-content">
+      <section class="product-search" aria-label="Search menu products">
+        <label for="product-search-input">Search products</label>
+        <div class="product-search-control">
+          <input id="product-search-input" type="search" placeholder="Try chicken, steak, pap, or rice" autocomplete="off" />
+          <button id="clear-product-search" type="button" hidden>Clear</button>
+        </div>
+        <p class="search-result-count" id="search-result-count" role="status" aria-live="polite" hidden></p>
+        <p class="no-search-results" id="no-search-results" role="status" hidden>No products match your search.</p>
+      </section>
+
       <section class="menu-section" aria-labelledby="menu-title">
         <div class="menu-heading">
           <div>

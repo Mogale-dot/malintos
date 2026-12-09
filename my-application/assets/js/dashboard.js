@@ -120,6 +120,54 @@ document.querySelectorAll('.product-card').forEach((card) => {
   });
 });
 
+const productSearch = document.getElementById('product-search-input');
+const clearProductSearch = document.getElementById('clear-product-search');
+const searchResultCount = document.getElementById('search-result-count');
+const noSearchResults = document.getElementById('no-search-results');
+const menuSections = [...document.querySelectorAll('.dashboard-content .menu-section')];
+
+function filterProducts() {
+  const query = productSearch.value.trim().toLocaleLowerCase();
+  let visibleCount = 0;
+
+  menuSections.forEach((section) => {
+    const cards = [...section.querySelectorAll('.product-card')];
+    let sectionVisibleCount = 0;
+
+    cards.forEach((card) => {
+      const imageDescription = card.querySelector('img')?.alt || '';
+      const searchableText = [
+        card.textContent,
+        card.dataset.productName,
+        card.dataset.productCategory,
+        card.dataset.productId,
+        imageDescription,
+      ].join(' ').toLocaleLowerCase();
+      const matches = !query || searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) sectionVisibleCount += 1;
+    });
+
+    section.hidden = sectionVisibleCount === 0;
+    visibleCount += sectionVisibleCount;
+  });
+
+  const searching = query.length > 0;
+  clearProductSearch.hidden = !searching;
+  searchResultCount.hidden = !searching || visibleCount === 0;
+  noSearchResults.hidden = !searching || visibleCount > 0;
+  if (searching && visibleCount > 0) {
+    searchResultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'product' : 'products'} found`;
+  }
+}
+
+productSearch.addEventListener('input', filterProducts);
+clearProductSearch.addEventListener('click', () => {
+  productSearch.value = '';
+  filterProducts();
+  productSearch.focus();
+});
+
 orderList.addEventListener('click', (event) => {
   const button = event.target.closest('.quantity-button');
   if (!button) return;
@@ -134,12 +182,14 @@ document.querySelectorAll('[data-dashboard-action]').forEach((button) => {
       window.location.assign(`sold.html${window.location.search}`);
       return;
     }
-    const notices = {
-      Stock: 'Stock tracking is not connected yet.',
-      Deals: 'No deals are configured yet.',
-    };
-    actionFeedback.textContent = notices[section];
-    actionFeedback.hidden = false;
+    if (section === 'Stock') {
+      window.location.assign(`stock.html${window.location.search}`);
+      return;
+    }
+    if (section === 'Deals') {
+      window.location.assign(`deal.html${window.location.search}`);
+      return;
+    }
   });
 });
 

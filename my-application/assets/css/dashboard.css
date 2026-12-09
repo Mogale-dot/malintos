@@ -231,6 +231,69 @@ button { font: inherit; }
   padding: 34px clamp(18px, 4vw, 56px) 42px;
 }
 
+.product-search {
+  width: min(100%, 760px);
+  margin: 0 auto 32px;
+}
+
+.product-search > label {
+  display: block;
+  margin-bottom: 8px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.product-search-control {
+  display: flex;
+  gap: 10px;
+}
+
+.product-search-control input {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #d7dfd8;
+  border-radius: 11px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 16px;
+  box-shadow: 0 5px 16px rgba(31, 57, 43, 0.04);
+}
+
+.product-search-control input:focus {
+  border-color: #668c70;
+  outline: 3px solid rgba(102, 140, 112, 0.18);
+}
+
+.product-search-control button {
+  min-width: 76px;
+  min-height: 54px;
+  border: 1px solid #d7dfd8;
+  border-radius: 11px;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.search-result-count,
+.no-search-results {
+  margin: 9px 2px 0;
+  color: #000;
+  font-size: 13px;
+}
+
+.no-search-results {
+  padding: 18px;
+  border: 1px dashed #d7dfd8;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
 .menu-section + .menu-section {
   margin-top: 38px;
 }
@@ -535,6 +598,10 @@ a:focus-visible {
   .order-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
   .order-item-total { grid-column: 1 / -1; text-align: left; }
   .dashboard-content { padding: 22px 14px 30px; }
+  .product-search { margin-bottom: 26px; }
+  .product-search-control input,
+  .product-search-control button { min-height: 48px; }
+  .product-search-control input { font-size: 14px; }
   .menu-heading { display: block; margin-bottom: 14px; }
   .menu-heading h2 { font-size: 28px; }
   .menu-note { margin-top: 6px; }

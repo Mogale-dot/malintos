@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f3" />
+    <title>Stock | Malintos' Eatery</title>
+    <link rel="stylesheet" href="assets/css/stock.css" />
+    <script src="assets/js/stock.js" defer></script>
+  </head>
+  <body>
+    <main class="stock-shell">
+      <header class="stock-header">
+        <a class="back-link" id="back-to-dashboard" href="dashboard.html">&larr; Dashboard</a>
+        <a class="brand" href="dashboard.html" aria-label="Malintos' Eatery dashboard">
+          <img src="images/Logo.img.jpeg" alt="" />
+          <span>Malintos' Eatery</span>
+        </a>
+        <p class="signed-in">Signed in as <strong id="stock-user">Employee</strong></p>
+      </header>
+
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow">INVENTORY</p>
+        <h1 id="page-title">Stock management</h1>
+        <p>Track quantities and get a clear warning when an item runs low.</p>
+      </section>
+
+      <section class="stock-summary" aria-label="Stock overview">
+        <article class="summary-card">
+          <span>Tracked items</span>
+          <strong id="tracked-count">0</strong>
+        </article>
+        <article class="summary-card low-summary">
+          <span>Low stock</span>
+          <strong id="low-stock-count">0</strong>
+        </article>
+      </section>
+
+      <section class="panel add-panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">INVENTORY ITEM</p>
+            <h2 id="add-title">Add stock item</h2>
+          </div>
+        </div>
+        <form id="add-stock-form" class="add-stock-form">
+          <div class="field item-field">
+            <label for="item-name">Item name</label>
+            <input id="item-name" name="name" type="text" maxlength="70" placeholder="e.g. Chicken portions" required />
+          </div>
+          <div class="field">
+            <label for="item-quantity">Current quantity</label>
+            <input id="item-quantity" name="quantity" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+          </div>
+          <div class="field">
+            <label for="item-unit">Unit</label>
+            <select id="item-unit" name="unit">
+              <option value="pieces">Pieces</option>
+              <option value="packs">Packs</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="L">L</option>
+              <option value="ml">ml</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="low-threshold">Low-stock alert at</label>
+            <input id="low-threshold" name="threshold" type="number" min="0" step="0.01" inputmode="decimal" value="5" required />
+          </div>
+          <button class="primary-button" type="submit">Add item</button>
+        </form>
+        <p class="status-message" id="stock-status" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="panel inventory-panel" aria-labelledby="inventory-title">
+        <div class="panel-heading inventory-heading">
+          <div>
+            <p class="eyebrow">CURRENT INVENTORY</p>
+            <h2 id="inventory-title">Stock items</h2>
+          </div>
+          <label class="search-field" for="stock-search">
+            <span class="visually-hidden">Search stock items</span>
+            <input id="stock-search" type="search" placeholder="Search items" />
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Alert at</th>
+                <th scope="col">Status</th>
+                <th scope="col">Adjust stock</th>
+                <th scope="col"><span class="visually-hidden">Remove item</span></th>
+              </tr>
+            </thead>
+            <tbody id="stock-table-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-stock">No stock items yet. Add an item above to start tracking inventory.</p>
+        <p class="empty-state" id="no-stock-results" hidden>No stock items match that search.</p>
+      </section>
+
+      
+    </main>
+  </body>
+</html>
