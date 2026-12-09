@@ -285,6 +285,11 @@ button { font: inherit; }
   border-color: #efd9c7;
 }
 
+.addons-section .product-card:hover {
+  border-color: #e95c05;
+  box-shadow: 0 10px 26px rgba(168, 64, 0, 0.12);
+}
+
 .product-card > img {
   display: block;
   width: 100%;
@@ -308,6 +313,12 @@ button { font: inherit; }
 }
 
 .full-plate-section .product-info {
+  min-height: 146px;
+  align-items: flex-start;
+}
+
+.extra-plates-section .product-info,
+.combo-section .product-info {
   min-height: 146px;
   align-items: flex-start;
 }
@@ -534,6 +545,8 @@ a:focus-visible {
   .product-card > img { aspect-ratio: 1 / 1; }
   .product-info { min-height: 93px; padding: 10px; align-items: flex-start; }
   .full-plate-section .product-info { min-height: 155px; }
+  .extra-plates-section .product-info,
+  .combo-section .product-info { min-height: 155px; }
   .product-info h3 { font-size: 12px; }
   .variant-select { min-height: 38px; font-size: 12px; }
   .product-price { font-size: 14px; }

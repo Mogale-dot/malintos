@@ -100,20 +100,22 @@ document.querySelectorAll('.product-card').forEach((card) => {
     const price = selectedOption?.dataset.price || card.dataset.price;
     const variantLabel = selectedOption?.dataset.label;
     const productName = card.dataset.productCategory
-      ? `${card.dataset.productCategory} · ${card.dataset.productName}`
+      ? `${card.dataset.productCategory} - ${card.dataset.productName}`
       : card.dataset.productName;
+    const itemName = variantLabel ? `${productName} - ${variantLabel}` : productName;
     const item = order.get(id);
     if (item) {
       item.quantity += 1;
     } else {
       order.set(id, {
         id,
-        name: variantLabel ? `${productName} · ${variantLabel}` : productName,
+        name: itemName,
         priceCents: Math.round(Number(price) * 100),
         quantity: 1,
       });
     }
-    actionFeedback.hidden = true;
+    actionFeedback.textContent = `${itemName} added to the order.`;
+    actionFeedback.hidden = false;
     renderOrder();
   });
 });
